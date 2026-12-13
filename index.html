@@ -1,102 +1,219 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2f1eb" />
-    <title>Пассажирский транспорт в Волгограде — расчёт поездки</title>
-    <meta name="description" content="Подбор пассажирского транспорта для поездок по Волгограду и Волгоградской области. Оставьте параметры маршрута — обсудим подходящий вариант и расчёт стоимости." />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:title" content="Пассажирский транспорт в Волгограде" />
-    <meta property="og:description" content="Опишите поездку и размер группы — запросите подбор транспорта и расчёт стоимости." />
-    <meta property="og:image" content="./assets/hero-van.svg" />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script defer src="./site-config.js"></script>
-    <script defer src="./app.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Перейти к содержимому</a>
-    <header class="header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="В путь — на главную">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M8 28.5 13.5 14h15L34 28.5v5h-4v-3H12v3H8v-5Z"/><path d="m15.2 18-3.1 8h17.8l-3.1-8H15.2Z"/><circle cx="14" cy="29" r="2"/><circle cx="28" cy="29" r="2"/></svg></span>
-          <span class="brand-copy"><strong data-company-name>В путь</strong><small>Пассажирские поездки</small></span>
-        </a>
-        <nav class="desktop-nav" aria-label="Основная навигация"><a href="#transport">Транспорт</a><a href="#trips">Поездки</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a></nav>
-        <a class="header-cta" href="#request">Обсудить поездку <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="sr-only">Открыть меню</span><i></i><i></i></button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <title>Заказ пассажирского транспорта в Волгограде и области — В путь</title>
+  <meta name="description" content="Подберите минивэн, микроавтобус или автобус для поездки по Волгограду и Волгоградской области. Подготовьте маршрут и запрос на расчёт стоимости для вашей группы.">
+  <link rel="canonical" href="https://karen140996-spec.github.io/auto_web/">
+  <meta property="og:url" content="https://karen140996-spec.github.io/auto_web/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="В путь — пассажирские перевозки в Волгограде и области">
+  <meta property="og:description" content="Выберите транспорт для группы и подготовьте запрос на расчёт поездки.">
+  <meta property="og:image" content="https://karen140996-spec.github.io/auto_web/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Иллюстрация поездки на микроавтобусе вдоль реки">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./site-config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 49 34">
+      <path fill="currentColor" d="M0 2h11l7 17-5 11zm15 0h9l3 7-5 10zm16 0h16L27 32H16z"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-16a4 4 0 0 1 0 8m2 2c2.5.5 4 2.4 4 5v1"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h9a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h9"/></symbol>
+    <symbol id="city" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17m0-12h5a1 1 0 0 1 1 1v11M8 7h2m-2 4h2m-2 4h2m7-2h.1m-.1 4h.1"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M10 10 3 7l2-2 9 1 3-3c3-3 6 0 3 3l-3 3 1 10-2 2-3-8-5 5v3l-1 1-2-4-4-2 1-1h3Z"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0m-10 1v3"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 6 0 12 6c6-6 14 0 8 7Z"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="5" rx="2" fill="white"/><path d="M8 12h8m-8 5h6"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9 11 11 0 0 1-4-1l-5 2 1-5a9.5 9.5 0 0 1-1-5 9 9 0 0 1 18 0Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span data-brand>В путь</span></a>
+      <nav id="nav" aria-label="Основное меню">
+        <a href="#transport">Транспорт</a>
+        <a href="#trips">Виды поездок</a>
+        <a href="#how">Как заказать</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <button class="btn header-action" type="button" data-open>Оставить заявку</button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="scene">
+        <img src="./assets/volga.webp" srcset="./assets/volga-medium.webp 1320w, ./assets/volga.webp 1980w" sizes="100vw" width="1980" height="792" fetchpriority="high" alt="Иллюстрация поездки на микроавтобусе вдоль реки">
       </div>
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden><a href="#transport">Транспорт</a><a href="#trips">Поездки</a><a href="#how">Как это работает</a><a href="#faq">Вопросы</a><a href="#request">Оставить заявку</a></nav>
-    </header>
-    <main id="main">
-      <section class="hero section" id="top">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> Волгоград и область</div>
-            <h1>Поездка для группы.<br /><em>Транспорт подберём.</em></h1>
-            <p class="hero-lead">Расскажите, куда и с кем едете. Поможем определить подходящий формат пассажирского транспорта и подготовим расчёт.</p>
-            <div class="hero-actions"><a class="button button-dark" href="#request">Рассчитать поездку <span aria-hidden="true">↗</span></a><span class="action-note">Заявка — это запрос на расчёт,<br />не подтверждение бронирования.</span></div>
-            <div class="hero-meta"><div><b>01</b><span>Маршрут</span></div><i></i><div><b>02</b><span>Размер группы</span></div><i></i><div><b>03</b><span>Подходящий вариант</span></div></div>
-          </div>
-          <div class="hero-visual" role="img" aria-label="Иллюстрация пассажирского микроавтобуса на загородном маршруте">
-            <div class="visual-top"><span>ПЛАНИРУЙТЕ ПОЕЗДКУ</span><span class="visual-index">34° 00′ N</span></div>
-            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
-            <div class="route-line"><span class="route-point start"></span><span class="route-point finish"></span></div>
-            <svg class="van" viewBox="0 0 660 330" aria-hidden="true"><ellipse cx="344" cy="287" rx="268" ry="25" fill="#172a27" opacity=".14"/><path d="M91 223c0-17 13-31 30-34l38-8 43-82c8-16 24-26 42-26h170c16 0 30 8 39 21l51 77 63 17c17 5 29 20 29 38v40H91v-43Z" fill="#f5f2e8" stroke="#172a27" stroke-width="8" stroke-linejoin="round"/><path d="m214 108-43 78h110v-98h-37c-13 0-24 7-30 20Zm90-20v98h125l-46-76c-8-13-19-22-35-22h-44Z" fill="#91aaa3" stroke="#172a27" stroke-width="7" stroke-linejoin="round"/><path d="M92 231h503" stroke="#d7a24a" stroke-width="11"/><path d="M101 199h54m375 0h46" stroke="#172a27" stroke-width="8" stroke-linecap="round"/><circle cx="207" cy="256" r="42" fill="#172a27"/><circle cx="207" cy="256" r="19" fill="#f5f2e8"/><circle cx="490" cy="256" r="42" fill="#172a27"/><circle cx="490" cy="256" r="19" fill="#f5f2e8"/><path d="M120 226v22m443-24v24" stroke="#d7a24a" stroke-width="11" stroke-linecap="round"/></svg>
-            <div class="visual-caption"><div><small>МАРШРУТЫ</small><strong>Город · область · дальше</strong></div><span class="caption-arrow">↗</span></div>
-            <span class="visual-stamp">ДОРОГА<br />СОБИРАЕТ<br />ВМЕСТЕ</span>
-          </div>
+      <div class="wrap hero-copy">
+        <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-region>Волгоград и область</span></p>
+        <h1 id="headline">Пассажирские<br>перевозки<span class="sr"> в Волгограде и Волгоградской области</span></h1>
+        <p class="lead">Подберём транспорт для трансфера, экскурсии или поездки за город</p>
+        <p id="service" hidden></p>
+      </div>
+      <div class="wrap quick" id="request" role="group" aria-label="Расчёт поездки">
+        <div class="places">
+          <label class="quick-field">
+            <svg class="icon" aria-hidden="true"><use href="#start"/></svg>
+            <span>Откуда</span>
+            <input id="quick-from" type="text" maxlength="160" placeholder="Город или адрес" autocomplete="off">
+          </label>
+          <button class="swap" type="button" aria-label="Поменять местами пункты маршрута"><svg class="icon" aria-hidden="true"><use href="#swap"/></svg></button>
+          <label class="quick-field">
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+            <span>Куда</span>
+            <input id="quick-to" type="text" maxlength="160" placeholder="Город или адрес" autocomplete="off">
+          </label>
         </div>
-        <div class="container hero-bottom"><span>Соберите детали поездки за пару минут</span><a href="#transport" aria-label="Перейти к подбору транспорта">↓</a></div>
-      </section>
+        <label class="quick-field date-field">
+          <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
+          <span>Дата поездки</span>
+          <span class="date-value" aria-hidden="true">Выберите дату</span>
+          <input id="quick-date" type="date" aria-label="Дата поездки">
+        </label>
+        <label class="quick-field">
+          <svg class="icon" aria-hidden="true"><use href="#people"/></svg>
+          <span>Пассажиры</span>
+          <input id="quick-passengers" inputmode="numeric" maxlength="5" placeholder="Сколько вас?">
+        </label>
+        <button class="btn quick-action" type="button" data-open>Рассчитать поездку</button>
+      </div>
+    </section>
+    <noscript><p class="wrap">Чтобы выбрать транспорт и подготовить заявку, включите JavaScript в браузере.</p></noscript>
+    <section class="wrap section transport" id="transport">
+      <h2>Транспорт для вашей группы</h2>
+      <div class="vehicles" id="vehicles"></div>
+      <p class="caption">На иллюстрациях — примеры транспорта. Модель и количество мест уточнит менеджер.</p>
+    </section>
+    <section class="wrap section trips" id="trips">
+      <img loading="lazy" src="./assets/travellers.webp" width="920" height="1150" alt="Путешественники у микроавтобуса на набережной">
+      <div>
+        <h2>Какую поездку <br>планируете?</h2>
+        <div id="trip-options"></div>
+      </div>
+    </section>
+    <section class="process section" id="how">
+      <div class="wrap">
+        <h2>Как заказать транспорт</h2>
+        <ol class="steps">
+          <li><svg class="icon" aria-hidden="true"><use href="#list"/></svg><h3>Опишите поездку</h3><p>Укажите маршрут, дату, количество пассажиров и пожелания.</p></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><h3>Обсудите детали</h3><p>Получив заявку, менеджер свяжется с вами и уточнит детали маршрута.</p></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><h3>Согласуйте условия</h3><p>Менеджер предложит транспорт, подтвердит его доступность и назовёт стоимость.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap section" id="advantages" hidden>
+      <h2>Наши преимущества</h2>
+      <ul></ul>
+    </section>
+    <section class="wrap section faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div id="questions"></div>
+    </section>
+    <section class="wrap closing" id="contact">
+      <div><h2>Сколько стоит поездка?</h2><p>Для расчёта укажите маршрут и размер группы.</p><div data-contacts hidden></div></div>
+      <button class="btn" type="button" data-open>Рассчитать поездку</button>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span data-brand>В путь</span></a>
+      <nav aria-label="Меню в подвале">
+        <a href="#transport">Транспорт</a><a href="#trips">Виды поездок</a><a href="#how">Как заказать</a><a href="#faq">Вопросы</a>
+      </nav>
+      <span data-region>Волгоград и область</span>
+    </div>
+    <div class="wrap footer-info"><div data-contacts hidden></div><a data-policy hidden>Политика обработки персональных данных</a></div>
+  </footer>
 
-      <section class="section transport-section" id="transport">
-        <div class="container">
-          <div class="section-heading"><div><div class="eyebrow">Начните с размера группы</div><h2>Сколько вас едет?</h2></div><p>Укажите примерное число пассажиров — запрос поможет обсудить подходящий класс транспорта. Фактический состав автопарка уточняется у компании.</p></div>
-          <div class="capacity-grid" id="capacity-options"></div>
-          <div class="note-strip"><span class="note-icon">i</span><p>Категории ниже — ориентир для запроса. Модели, вместимость, оснащение и доступность транспорта нужно подтвердить перед публикацией.</p><a href="#request">Указать пассажиров <span>↗</span></a></div>
+  <dialog id="quote" aria-labelledby="modal-heading">
+    <div class="modal-top">
+      <div>
+        <p id="step" class="step"></p>
+        <h2 id="modal-heading" tabindex="-1">Детали поездки</h2>
+      </div>
+      <button type="button" class="circle close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+    <form id="request-form" novalidate method="dialog" autocomplete="off">
+      <div id="journey" class="fields">
+        <label>Откуда
+          <input id="from" required maxlength="160" placeholder="Город или адрес" aria-describedby="from-error">
+          <small id="from-error"></small>
+        </label>
+        <label>Куда
+          <input id="to" required maxlength="160" placeholder="Город или адрес" aria-describedby="to-error">
+          <small id="to-error"></small>
+        </label>
+        <label>Дата поездки
+          <input id="date" type="date" required aria-describedby="date-error">
+          <small id="date-error"></small>
+        </label>
+        <label>Время <span>по желанию</span>
+          <input id="time" type="time" aria-describedby="time-error">
+          <small id="time-error"></small>
+        </label>
+        <label>Пассажиры
+          <input id="passengers" inputmode="numeric" maxlength="5" required placeholder="Сколько вас?" aria-describedby="passengers-error">
+          <small id="passengers-error"></small>
+        </label>
+        <label>Тип поездки
+          <select id="type" required aria-describedby="type-error"><option value="">Выберите тип</option></select>
+          <small id="type-error"></small>
+        </label>
+        <label class="full" id="vehicle-field">Транспорт <span>по желанию</span>
+          <select id="vehicle"><option value="">Помогите подобрать</option></select>
+        </label>
+        <label class="full">Пожелания <span>по желанию</span>
+          <textarea id="comment" rows="2" maxlength="1000" placeholder="Багаж, остановки, обратный путь"></textarea>
+        </label>
+      </div>
+      <div id="review" hidden>
+        <div class="summary"><p id="summary"></p><button class="link" id="edit" type="button">Изменить</button></div>
+        <p id="offline" hidden>Приём заявок на сайте пока закрыт. Можно скопировать запрос и отправить его самостоятельно. Контакты добавляйте по желанию.</p>
+        <div class="fields">
+          <label>Ваше имя
+            <input id="name" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться" aria-describedby="name-error">
+            <small id="name-error"></small>
+          </label>
+          <label>Телефон
+            <input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+7 900 000-00-00" aria-describedby="phone-error">
+            <small id="phone-error"></small>
+          </label>
         </div>
-      </section>
-
-      <section class="section trips-section" id="trips">
-        <div class="container">
-          <div class="section-heading"><div><div class="eyebrow">Поводы бывают разными</div><h2>Куда держим путь?</h2></div><p>Выберите сценарий поездки в заявке или опишите свой. Перечень направлений — варианты для обсуждения.</p></div>
-          <div class="trip-grid" id="trip-options"></div>
+        <div id="permission" hidden>
+          <label class="consent"><input type="checkbox" id="consent" aria-describedby="consent-error"><span>Даю согласие на обработку персональных данных для ответа на заявку в соответствии с <a data-policy>политикой обработки данных</a>.</span></label>
+          <small id="consent-error"></small>
         </div>
-      </section>
-
-      <section class="section process-section" id="how">
-        <div class="container process-layout"><div class="process-intro"><div class="eyebrow">От идеи до маршрута</div><h2>Три шага —<br /><em>и вы на связи.</em></h2><p>Оставьте детали поездки. Компания уточнит запрос, предложит подходящий вариант и отдельно подтвердит стоимость и наличие.</p><a class="text-link" href="#request">Перейти к заявке <span>↗</span></a></div>
-          <div class="steps"><article class="step"><span class="step-number">01</span><div><h3>Опишите поездку</h3><p>Маршрут, дата, пассажиры и пожелания.</p></div><span class="step-icon">↗</span></article><article class="step"><span class="step-number">02</span><div><h3>Обсудим детали</h3><p>Уточним всё необходимое для подбора транспорта.</p></div><span class="step-icon">↗</span></article><article class="step"><span class="step-number">03</span><div><h3>Подтвердим условия</h3><p>Согласуем доступность и стоимость до оформления заказа.</p></div><span class="step-icon">✓</span></article></div>
-        </div>
-      </section>
-
-      <section class="section facts-section"><div class="container facts-inner"><div><div class="eyebrow">Информация компании</div><h2>Заполним этот блок<br />реальными фактами.</h2></div><div class="facts-placeholder"><span>01</span><p>Добавьте сюда подтверждённые преимущества, особенности сервиса или команды.</p><small>Без неподтверждённых обещаний</small></div></div></section>
-
-      <section class="section faq-section" id="faq"><div class="container faq-layout"><div><div class="eyebrow">Коротко о главном</div><h2>Частые<br />вопросы</h2><p>Стоимость и условия зависят от конкретного маршрута — их подтвердит компания в ответ на заявку.</p></div><div class="faq-list" id="faq-list"></div></div></section>
-
-      <section class="section request-section" id="request"><div class="container request-layout"><div class="request-copy"><div class="eyebrow">Расскажите о планах</div><h2>Посчитаем<br /><em>ваш маршрут.</em></h2><p>Оставьте контакты и параметры поездки. Это запрос на подбор и расчёт; поездка считается согласованной только после подтверждения условий компанией.</p><div class="request-aside"><span class="aside-mark">↗</span><span>Волгоград<br />и Волгоградская область</span></div><div class="contact-placeholder" id="contact-info"></div></div>
-          <form class="request-form" id="request-form" novalidate>
-            <div class="form-heading"><strong>Запросить расчёт</strong><span>Поля со звёздочкой обязательны</span></div>
-            <div class="form-grid"><div class="field"><label for="name">Как к вам обращаться <b>*</b></label><input id="name" aria-describedby="name-error" name="name" autocomplete="name" required maxlength="100" placeholder="Ваше имя" /><small class="field-error" id="name-error"></small></div>
-            <div class="field"><label for="phone">Телефон <b>*</b></label><input id="phone" aria-describedby="phone-error" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+7 900 000-00-00" /><small class="field-error" id="phone-error"></small></div>
-            <div class="field full"><label for="route">Откуда и куда <b>*</b></label><input id="route" aria-describedby="route-error" name="route" required maxlength="250" placeholder="Например: Волгоград — аэропорт" /><small class="field-error" id="route-error"></small></div>
-            <div class="field"><label for="date">Дата поездки <b>*</b></label><input id="date" aria-describedby="date-error" name="date" type="date" required /><small class="field-error" id="date-error"></small></div>
-            <div class="field"><label for="time">Примерное время</label><input id="time" name="time" type="time" /></div>
-            <div class="field"><label for="passengers">Пассажиров <b>*</b></label><input id="passengers" aria-describedby="passengers-error" name="passengers" type="number" min="1" max="1000" inputmode="numeric" required placeholder="Например, 12" /><small class="field-error" id="passengers-error"></small></div>
-            <div class="field"><label for="trip-type">Тип поездки <b>*</b></label><select id="trip-type" aria-describedby="trip-type-error" name="tripType" required><option value="">Выберите вариант</option></select><small class="field-error" id="trip-type-error"></small></div>
-            <div class="field full"><label for="comment">Комментарий или пожелания</label><textarea id="comment" name="comment" rows="3" maxlength="1000" placeholder="Багаж, остановки, обратный маршрут и другое"></textarea></div></div>
-            <label class="consent"><input type="checkbox" name="consent" id="consent" aria-describedby="consent-error" required /><span>Я согласен(на) на обработку персональных данных в целях ответа на заявку.<span class="policy-holder" id="policy-holder"></span></span></label>
-            <small class="field-error consent-error" id="consent-error"></small>
-            <button class="button button-dark submit-button" type="submit"><span class="button-label">Отправить запрос</span><span aria-hidden="true">↗</span></button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            <p class="form-disclaimer" id="form-disclaimer">Отправка заявок ещё не подключена. Перед запуском добавьте endpoint обработки и проверенную политику персональных данных.</p>
-          </form>
-        </div></section>
-    </main>
-    <footer class="footer"><div class="container footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M8 28.5 13.5 14h15L34 28.5v5h-4v-3H12v3H8v-5Z"/><path d="m15.2 18-3.1 8h17.8l-3.1-8H15.2Z"/><circle cx="14" cy="29" r="2"/><circle cx="28" cy="29" r="2"/></svg></span><span class="brand-copy"><strong data-company-name>В путь</strong><small>Пассажирские поездки</small></span></a><nav aria-label="Навигация в подвале"><a href="#transport">Транспорт</a><a href="#trips">Виды поездок</a><a href="#how">Как заказать</a><a href="#faq">Вопросы</a></nav><a class="footer-cta" href="#request">Обсудить поездку ↗</a></div><div class="container footer-bottom"><span>© <span id="year"></span> <span data-company-name>В путь</span></span><span>Волгоград и Волгоградская область</span><a href="#request">Контакты — добавьте данные компании</a></div></footer>
-    <a class="mobile-sticky-cta" href="#request">Оставить заявку <span>↗</span></a>
-  </body>
+        <label class="manual" hidden>Текст запроса<textarea id="manual-copy" rows="6" readonly></textarea></label>
+        <div data-contacts hidden></div>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button class="btn submit" type="submit">Продолжить</button>
+    </form>
+    <div id="success" hidden>
+      <p>Менеджер свяжется с вами, чтобы уточнить детали и согласовать стоимость поездки.</p>
+      <button class="btn close" type="button">Готово</button>
+    </div>
+  </dialog>
+</body>
 </html>
