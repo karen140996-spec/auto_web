@@ -481,6 +481,14 @@ dialog .btn { margin-top: 1.25rem; width: 100% }
   .quick > .quick-field + .quick-field { padding-left: .55rem }
   .date-value { font-size: .95rem }
 }
+@media (min-width: 44.01rem) and (max-height: 51rem) {
+  dialog { padding-bottom: 1.15rem; max-height: 95dvh }
+  .modal-top { padding-block: 1rem .9rem }
+  .fields { row-gap: .7rem }
+  .fields input, select, textarea { padding-block: .65rem; min-height: 2.9rem; margin-top: .22rem }
+  .fields input[type=date], .fields input[type=time] { height: 2.9rem }
+  dialog .btn { margin-top: 1rem; min-height: 3.3rem }
+}
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important }
