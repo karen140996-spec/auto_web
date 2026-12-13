@@ -238,6 +238,20 @@ footer { padding-bottom: 2rem }
 footer .bar { flex-wrap: wrap }
 footer .bar > span { color: var(--muted) }
 .footer-info { flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.25rem }
+.studio-credit {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+.studio-credit a {
+  color: var(--deep);
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 [data-contacts] { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-block: 1rem; font-weight: 700; overflow-wrap: anywhere }
 [data-contacts] a, [data-policy] { text-decoration: underline; text-underline-offset: .2em }
 
